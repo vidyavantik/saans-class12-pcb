@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Saans by Vidyavantik: calm Class 12 board exam preparation for Physics, Chemistry and Biology.">
+<title>Saans Class 12 PCB</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday, calm: a quiet companion for Class 12 board revision in Physics, Chemistry, Biology
+   IDEA a study desk lamp beside a board-exam date sheet: breathe first, then revise chapter by chapter
+   PICTURE the breathing orb live, then a marks map: each subject's 70 marks split by chapter, filled as you get ready
+   COLOUR dusk plum field, peach lamp glow; Physics blue, Chemistry amber, Biology green; coral only for open marks
+   TYPE Lexend (calm, readable display) + Source Sans 3
+   LAYOUT laptop: plum band with title, orb and breath controls left, countdown + focus panel right; tabs below. Phone: title, orb, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141120);--ink:light-dark(#221d33,#ece8f6);--muted:light-dark(#5f5875,#aaa3c2);--line:light-dark(#e5e1ee,#2d2842);--soft:light-dark(#f4f2f9,#1f1b33);--plum:#2a2342;--plum2:#3a3159;--peach:#f6b892;--lilac:#ded7f3;--sage:light-dark(#2f8a5f,#6cc596);--sagebg:light-dark(#e3f3ea,#1b3428);--coral:light-dark(#c4503d,#f08a76);--coralbg:light-dark(#fbe9e5,#3a201c);--phy:light-dark(#3557c9,#8ea7ff);--chem:light-dark(#b8640f,#f2a65a);--bio:light-dark(#2b8a3e,#6cc583)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:24px}
+h3{font-size:17px;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--plum);color:#f3effc;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px))}
+.hero .wrap{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch}
+.lead{color:var(--lilac);margin:10px 0 0;max-width:46ch}
+.fig{position:relative;min-height:320px;display:grid;place-items:center}
+.halo{position:absolute;width:min(320px,82%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(222,215,243,.18)}
+.halo.h2{width:min(240px,62%);border-color:rgba(222,215,243,.28)}
+.orb{width:min(290px,74%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffe3cf,var(--peach) 45%,#e68f6b);box-shadow:0 0 0 18px rgba(246,184,146,.12),0 0 80px rgba(246,184,146,.35);transform:scale(.55);transition:transform 2s ease-in-out}
+.phase{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-family:Lexend,sans-serif;font-size:19px}
+.meta{color:var(--lilac);font-size:14px;text-align:center;min-height:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctrl{justify-content:center;margin-top:10px}
+.chip{border:1px solid rgba(222,215,243,.35);background:transparent;color:#f3effc;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:#f3effc;color:var(--plum);border-color:#f3effc}
+.chip:hover{border-color:#f3effc}
+.go{background:var(--peach);color:#2a2342;border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer}
+.go:hover{filter:brightness(1.05)}
+.panel{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;display:grid;gap:14px;align-content:start}
+.panel h2{font-size:21px}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cd div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.cd b{font-family:Lexend,sans-serif;font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--plum);color:#f3effc;border-color:var(--plum)}
+.btn{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 14px;min-height:42px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.primary{background:var(--plum);color:#f3effc;border-color:var(--plum)}
+:root[data-theme=dark] .seg button[aria-pressed=true],:root[data-theme=dark] .primary{background:var(--lilac);color:var(--plum);border-color:var(--lilac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true],:root:not([data-theme=light]) .primary{background:var(--lilac);color:var(--plum);border-color:var(--lilac)}}
+.clock{font-family:Lexend,sans-serif;font-size:clamp(48px,7vw,72px);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap}
+nav.tabs a[aria-current=page]{background:var(--soft);color:var(--ink)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.grid2{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start;scroll-margin-top:72px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list li{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0;padding-top:0}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.phy{background:color-mix(in srgb,var(--phy) 14%,transparent);color:var(--phy)}
+.tag.chem{background:color-mix(in srgb,var(--chem) 16%,transparent);color:var(--chem)}
+.tag.bio{background:color-mix(in srgb,var(--bio) 15%,transparent);color:var(--bio)}
+.ok{background:var(--sagebg);color:var(--sage)}
+.weak{background:var(--coralbg);color:var(--coral)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.cbar{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.track{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--sage)}
+.fill.lo{background:var(--coral)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mmap{display:flex;gap:3px;height:78px}
+.seg2{flex-basis:0;min-width:15px;display:grid;grid-template-rows:1fr auto;gap:4px;text-decoration:none;color:var(--muted);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.seg2 .box{background:var(--soft);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}
+.seg2 i{display:block;width:100%}
+.seg2:hover .box{outline:2px solid var(--line)}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:12px;align-items:center}
+.mrow strong{font-family:Lexend,sans-serif;font-weight:500}
+.chs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:14px;cursor:pointer;min-height:34px}
+.steps button[aria-pressed=true]{background:var(--sagebg);color:var(--sage);border-color:transparent}
+.dots{display:flex;gap:6px}
+.dots button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.dots button[aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage)}
+.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.checks button{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:0;background:transparent;padding:6px 0;cursor:pointer;font-size:15px}
+.checks button::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border:1.5px solid var(--muted);border-radius:5px}
+.checks button[aria-pressed=true]::before{background:var(--sage);border-color:var(--sage);box-shadow:inset 0 0 0 3px var(--bg)}
+.checks button[aria-pressed=true]{color:var(--muted)}
+.figs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+.big{font-family:Lexend,sans-serif;font-size:clamp(28px,2.8vw,38px);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:12px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:13px;color:var(--muted)}
+.stack{display:flex;flex-direction:column-reverse;width:100%;max-width:38px;border-radius:6px 6px 2px 2px;overflow:hidden;background:var(--line);min-height:3px}
+.stack i{display:block;width:100%}
+.chart{position:relative;height:200px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.routine{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.routine ol{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.routine h3{margin-bottom:8px}
+.routine .when{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:2px}
+.example{background:var(--sagebg);color:var(--ink);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px;margin-bottom:18px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:grid;gap:12px}
+.float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;box-shadow:0 4px 14px rgba(42,35,66,.25)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--plum);color:#f3effc;padding:10px 16px;border-radius:10px;z-index:8;font-weight:600;max-width:calc(100% - 32px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+@media(max-width:980px){.routine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:250px}table{font-size:14px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stk td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stk td::before{content:attr(data-l);color:var(--muted)}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .track{grid-column:1/-1;grid-row:2}.routine{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr) 3em}.mrow .mmap{grid-column:1/-1;grid-row:2}.mmap{height:64px;gap:2px}.seg2{min-width:0}.cd b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.orb{transition:opacity .4s!important;transform:scale(.8)!important}.orb.out{opacity:.55}}
+</style>
+</head><body>
+
+<header class="band hero">
+  <div class="wrap">
+    <section aria-labelledby="t">
+      <h1 id="t">Breathe first.<br>Then revise.</h1>
+      <p class="lead">Calm, steady preparation for the Class 12 Physics, Chemistry and Biology board exams. One breath, one chapter, one honest check at a time.</p>
+      <div class="fig" aria-live="polite">
+        <div class="halo"></div><div class="halo h2"></div>
+        <div class="orb" id="orb"></div>
+        <div class="phase" id="phase">Ready when you are</div>
+      </div>
+      <div class="meta" id="bmeta">Cyclic sighing: two breaths in, one long breath out</div>
+      <div class="row ctrl" role="group" aria-label="Breathing pattern">
+        <button class="chip" data-act="mode" data-v="sigh">Cyclic sighing</button>
+        <button class="chip" data-act="mode" data-v="paced">Slow 4–6</button>
+      </div>
+      <div class="row ctrl" role="group" aria-label="Breathing length">
+        <button class="chip" data-act="blen" data-v="1">1 min</button>
+        <button class="chip" data-act="blen" data-v="3">3 min</button>
+        <button class="chip" data-act="blen" data-v="5">5 min</button>
+        <button class="go" data-act="breathe" id="bgo">Start breathing</button>
+      </div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap band" style="padding-block:8px">
+  <a href="#today">Today</a><a href="#phy">Physics</a><a href="#chem">Chemistry</a><a href="#bio">Biology</a><a href="#doubts">Doubts</a><a href="#tests">Tests</a><a href="#insights">Insights</a>
+</div></nav>
+
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<footer class="band"><div class="wrap">
+  <div class="row">
+    <button class="btn" data-act="copy">Copy backup</button>
+    <label class="btn" for="restore" style="display:inline-flex;align-items:center">Restore from file</label>
+    <input type="file" id="restore" accept=".json,application/json" hidden>
+    <button class="btn" data-act="wipe">Clear all data</button>
+  </div>
+  <p style="margin:0">Chapters and marks follow the CBSE 2026-27 Class 12 syllabus (theory, 70 marks each). Exam dates are from CBSE's 2027 date sheet: always check your admit card. On JAC or another board? Change the dates on each subject page.</p>
+  <p style="margin:0">Your notes stay in this browser only. If you feel dizzy while breathing, stop and breathe normally. If exam stress stays heavy for days, talk to a parent, teacher or friend, or call Tele-MANAS, India's free mental health line: 14416.</p>
+  <p class="small" style="margin:0">Saans by Vidyavantik · Use it alongside your NCERT books and school notes.</p>
+</div></footer>
+
+<button class="go float" data-act="quick" id="float" hidden>Breathe 1 min</button>
+
+<script>
+{
+/* ---------- syllabus ---------- */
+const SUB={
+ phy:{name:"Physics",must:"Derivations and key ideas",grouped:true,
+  units:[["Electrostatics and Current Electricity",16,[0,1,2]],["Magnetic Effects, EMI and AC",17,[3,4,5,6]],["EM Waves and Optics",18,[7,8,9]],["Dual Nature, Atoms and Nuclei",12,[10,11,12]],["Electronic Devices",7,[13]]],
+  ch:[
+   ["Electric Charges and Fields",["Coulomb's law and superposition of forces","Field of a dipole on the axial and equatorial lines","Torque on a dipole in a uniform field","Gauss's law: infinite wire, plane sheet, thin spherical shell"]],
+   ["Electrostatic Potential and Capacitance",["Potential due to a point charge and a dipole","Equipotential surfaces and their properties","Potential energy of a dipole in a uniform field","Parallel plate capacitor with and without dielectric","Capacitors in series and parallel","Energy stored in a capacitor (formula)"]],
+   ["Current Electricity",["Drift velocity, mobility and I = neAv","Resistivity and its temperature dependence","EMF, internal resistance and terminal voltage","Cells in series and parallel","Kirchhoff's rules","Wheatstone bridge balance condition"]],
+   ["Moving Charges and Magnetism",["Biot–Savart law: field on the axis of a circular loop","Ampère's law: infinitely long straight wire","Force on a moving charge and on a current-carrying wire","Force between parallel currents and definition of ampere","Torque on a current loop; loop as a magnetic dipole","Moving coil galvanometer: conversion to ammeter and voltmeter"]],
+   ["Magnetism and Matter",["Bar magnet as an equivalent solenoid","Field of a magnetic dipole (qualitative)","Torque on a magnetic dipole in a uniform field","Dia-, para- and ferromagnetic substances","Effect of temperature on magnetic properties"]],
+   ["Electromagnetic Induction",["Faraday's laws and Lenz's law","Motional EMF in a moving rod","Self-inductance of a long solenoid","Mutual inductance of two coaxial solenoids"]],
+   ["Alternating Current",["Peak and RMS values","Reactance and impedance with phasors","Series LCR circuit and resonance","Power factor and wattless current","Transformer: principle and energy losses"]],
+   ["Electromagnetic Waves",["Displacement current (basic idea)","Characteristics and transverse nature of EM waves","EM spectrum in order, with one use of each band"]],
+   ["Ray Optics and Optical Instruments",["Mirror formula and magnification","Total internal reflection and optical fibres","Refraction at a spherical surface; lens maker's formula","Thin lens formula, power and lenses in contact","Refraction through a prism and minimum deviation","Compound microscope and telescope: magnifying power and ray diagrams"]],
+   ["Wave Optics",["Huygens' principle: proving laws of reflection and refraction","Coherent sources and sustained interference","Young's double slit: fringe width","Single-slit diffraction: width of central maximum"]],
+   ["Dual Nature of Radiation and Matter",["Photoelectric effect: observations","Einstein's photoelectric equation","Graphs: photocurrent and stopping potential vs frequency","de Broglie relation for matter waves"]],
+   ["Atoms",["Alpha-particle scattering and Rutherford's model","Bohr model: radius and energy of the nth orbit","Hydrogen spectrum series (qualitative)"]],
+   ["Nuclei",["Composition and size of the nucleus; nuclear force","Mass defect and binding energy","Binding energy per nucleon curve","Nuclear fission and fusion"]],
+   ["Semiconductor Electronics",["Energy bands: conductors, semiconductors, insulators","Intrinsic and extrinsic (p- and n-type) semiconductors","p-n junction formation; depletion layer","Diode I–V characteristics in forward and reverse bias","Half-wave and full-wave rectifier"]]]},
+ chem:{name:"Chemistry",must:"Reactions and key ideas",grouped:false,
+  units:[["Solutions",7,[0]],["Electrochemistry",9,[1]],["Chemical Kinetics",7,[2]],["d- and f-Block Elements",7,[3]],["Coordination Compounds",7,[4]],["Haloalkanes and Haloarenes",6,[5]],["Alcohols, Phenols and Ethers",6,[6]],["Aldehydes, Ketones and Carboxylic Acids",8,[7]],["Amines",6,[8]],["Biomolecules",7,[9]]],
+  ch:[
+   ["Solutions",["Molarity, molality and mole fraction","Henry's law","Raoult's law; ideal and non-ideal solutions","Colligative properties and molar mass","van't Hoff factor and abnormal molar mass"]],
+   ["Electrochemistry",["Standard electrode potential and EMF of a cell","Nernst equation","Relation between ΔG° and EMF","Conductivity, molar conductivity and dilution","Kohlrausch's law","Faraday's laws of electrolysis","Batteries, fuel cells and corrosion"]],
+   ["Chemical Kinetics",["Rate law, order and molecularity","Integrated rate equations: zero and first order","Half-life of zero and first order reactions","Arrhenius equation and activation energy","Collision theory (elementary)"]],
+   ["d- and f-Block Elements",["Trends in first-row transition metals","Colour and spin-only magnetic moment","Catalytic properties, interstitial compounds, alloys","Lanthanoid contraction and its consequences","Actinoids compared with lanthanoids"]],
+   ["Coordination Compounds",["Werner's theory","IUPAC naming of coordination compounds","Geometrical and optical isomerism","Valence bond theory: hybridisation and magnetism","Crystal field splitting in octahedral complexes; colour"]],
+   ["Haloalkanes and Haloarenes",["Nature of the C–X bond","SN1 and SN2 mechanisms with stereochemistry","Chirality, optical activity and racemisation","Finkelstein, Swarts, Wurtz, Wurtz–Fittig, Fittig","Low reactivity of haloarenes; ortho/para directing"]],
+   ["Alcohols, Phenols and Ethers",["Preparing alcohols: hydration, reduction, Grignard","Mechanism of acid-catalysed dehydration","Acidity of phenol vs alcohol; substituent effects","Reimer–Tiemann and Kolbe reactions","Williamson ether synthesis"]],
+   ["Aldehydes, Ketones and Carboxylic Acids",["Nucleophilic addition and reactivity order","Rosenmund, Stephen and Etard reactions","Clemmensen and Wolff–Kishner reductions","Aldol condensation and Cannizzaro reaction","Tollens', Fehling's and iodoform tests","Acidity of carboxylic acids and HVZ reaction"]],
+   ["Amines",["Basicity order in gas phase and water","Gabriel phthalimide synthesis","Hofmann bromamide degradation","Carbylamine reaction and Hinsberg test","Diazonium salts: Sandmeyer and coupling reactions"]],
+   ["Biomolecules",["Glucose: open-chain evidence and cyclic structure","Sucrose, maltose, lactose, starch and cellulose","Amino acids, peptide bond and protein structure levels","Denaturation of proteins","Vitamins and deficiency diseases","DNA vs RNA"]]]},
+ bio:{name:"Biology",must:"Diagrams and key ideas",grouped:true,
+  units:[["Reproduction",16,[0,1,2]],["Genetics and Evolution",20,[3,4,5]],["Biology and Human Welfare",12,[6,7]],["Biotechnology and its Applications",12,[8,9]],["Ecology and Environment",10,[10,11,12]]],
+  ch:[
+   ["Sexual Reproduction in Flowering Plants",["Diagram: T.S. of anther and microsporogenesis","Diagram: embryo sac (7-celled, 8-nucleate)","Pollination types and outbreeding devices","Double fertilisation and endosperm","Apomixis and polyembryony"]],
+   ["Human Reproduction",["Diagrams: male and female reproductive systems","Diagrams: seminiferous tubule and ovary sections","Spermatogenesis and oogenesis","Menstrual cycle: phases and hormones","Fertilisation, implantation and placental hormones"]],
+   ["Reproductive Health",["Contraceptive methods with examples","Medical termination of pregnancy (MTP)","Sexually transmitted infections and prevention","Infertility and ART: IVF, ZIFT, GIFT, ICSI"]],
+   ["Principles of Inheritance and Variation",["Monohybrid and dihybrid crosses; Mendel's laws","Incomplete dominance, co-dominance and ABO blood groups","Linkage, recombination and chromosomal theory","Sex determination in humans, birds and honeybees","Pedigree analysis","Mendelian and chromosomal disorders"]],
+   ["Molecular Basis of Inheritance",["DNA structure and packaging","Hershey–Chase and Meselson–Stahl experiments","Transcription and the genetic code","Translation","Lac operon","Human Genome Project and DNA fingerprinting"]],
+   ["Evolution",["Origin of life and Miller's experiment","Evidences of evolution","Natural selection and industrial melanism","Hardy–Weinberg principle","Human evolution"]],
+   ["Human Health and Disease",["Common diseases and their pathogens","Malaria: life cycle of Plasmodium","Innate and acquired immunity; antibody structure","AIDS and HIV replication","Cancer; drug and alcohol abuse"]],
+   ["Microbes in Human Welfare",["Microbes in household and industrial products","Sewage treatment: primary and secondary","Biogas production","Biocontrol agents and biofertilisers"]],
+   ["Biotechnology: Principles and Processes",["Restriction enzymes and palindromic sequences","Cloning vectors: features of pBR322","Steps of recombinant DNA technology","PCR and gel electrophoresis","Bioreactors and downstream processing"]],
+   ["Biotechnology and its Applications",["Bt cotton and cry genes","RNA interference against nematodes","Genetically engineered insulin","Gene therapy for ADA deficiency","Transgenic animals; biopiracy and ethics"]],
+   ["Organisms and Populations",["Population attributes and age pyramids","Exponential and logistic growth curves","Population interactions: mutualism, competition, predation, parasitism, commensalism, amensalism"]],
+   ["Ecosystem",["Productivity: GPP and NPP","Decomposition steps","Energy flow and the 10 percent law","Ecological pyramids: number, biomass, energy"]],
+   ["Biodiversity and its Conservation",["Levels and patterns of biodiversity; species–area relationship","Causes of biodiversity loss","In-situ and ex-situ conservation","Hotspots, sacred groves and Ramsar sites"]]]}};
+const KEYS=["phy","chem","bio"];
+const STAGES=["NCERT read","Notes made","Must-knows","NCERT questions","Past papers"];
+const MISTAKES=["Concept unclear","Formula or derivation","Calculation","Reaction or mechanism","Diagram or labelling","Read the question wrong","Time ran out"];
+const MODES={sigh:{label:"Cyclic sighing: two breaths in, one long breath out",steps:[["Breathe in through the nose",2,1],["A little more, top up",1,1.08],["Slowly out through the mouth",6,.55]]},paced:{label:"Slow 4–6: in for four, out for six",steps:[["Breathe in",4,1],["Breathe out",6,.55]]}};
+const EXAMS={phy:"2027-02-16",chem:"2027-02-27",bio:"2027-03-25"};
+const KEY="saans-class12-pcb-v1";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const today=()=>iso(Date.now());
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const daysTo=s=>Math.round((new Date(s+"T12:00:00")-new Date(today()+"T12:00:00"))/864e5);
+const nice=s=>new Date(s+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const mmss=ms=>{const t=Math.max(0,Math.round(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const unitOf=(k,i)=>SUB[k].units.find(u=>u[2].includes(i));
+const weight=(k,i)=>{const u=unitOf(k,i);return u[1]/u[2].length};
+const chName=(k,i)=>SUB[k].ch[i]?SUB[k].ch[i][0]:"";
+
+function seed(){
+ const t=today(),d=n=>addDays(t,-n),ch={};
+ const C=(k,i,st,conf,must,rc,ago,iv,note)=>{ch[k+"-"+i]={st,conf,must:SUB[k].ch[i][1].map((_,j)=>j<must?1:0),note:note||"",rev:rc?{count:rc,interval:iv,next:addDays(d(ago),iv),last:d(ago)}:{count:0,interval:0,next:"",last:""}}};
+ C("phy",0,[1,1,1,1,1],4,4,2,5,7,"Gauss's law: choose the surface so E is constant on it.");
+ C("phy",1,[1,1,1,1,0],3,4,1,4,3,"Equatorial line of a dipole: V = 0, but E is not zero.");
+ C("phy",2,[1,1,1,0,0],3,3,1,6,7);
+ C("phy",3,[1,1,0,0,0],2,2,0);
+ C("phy",5,[1,0,0,0,0],2,1,0);
+ C("phy",8,[1,1,1,1,0],4,5,1,2,3,"Sign convention: distances against incident light are negative.");
+ C("phy",10,[1,1,1,1,1],5,4,1,8,7);
+ C("chem",0,[1,1,1,1,1],4,5,2,9,7,"Electrolytes: multiply by i in every colligative formula.");
+ C("chem",1,[1,1,0,0,0],2,2,0);
+ C("chem",2,[1,1,1,1,0],3,4,1,3,7);
+ C("chem",4,[1,0,0,0,0],1,1,0);
+ C("chem",5,[1,1,1,0,0],3,3,1,1,3);
+ C("bio",0,[1,1,1,1,1],4,5,1,5,7,"Practise the embryo sac diagram twice a week.");
+ C("bio",1,[1,1,1,1,0],4,4,1,2,3);
+ C("bio",3,[1,1,0,0,0],2,2,0);
+ C("bio",4,[1,0,0,0,0],2,1,0);
+ C("bio",6,[1,1,1,0,0],3,3,0);
+ const D=(n,sub,c,type,text,fix,res)=>({id:uid(),date:d(n),sub,ch:c,type,text,fix,resolved:res});
+ const T=(n,sub,name,score,max,minutes,calm,cost)=>({id:uid(),date:d(n),sub,name,score,max,minutes,calm,cost});
+ return {example:true,mode:"sigh",blen:3,exams:{...EXAMS},ch,
+  doubts:[D(9,"phy",1,"Formula or derivation","Mixed up potential of a dipole on the axial and equatorial lines.","On the equatorial line V = 0.",false),D(6,"chem",1,"Concept unclear","Why does molar conductivity increase on dilution?","",false),D(12,"chem",4,"Concept unclear","Order of ligands in IUPAC names.","Ligands in alphabetical order, then the metal with its oxidation state.",true),D(8,"bio",3,"Read the question wrong","Gave the phenotype ratio when the dihybrid question asked for genotypes.","Phenotypes 9:3:3:1; genotypes have nine classes.",true),D(3,"phy",3,"Calculation","Shunt resistance value when converting a galvanometer to an ammeter.","",false),D(2,"bio",1,"Diagram or labelling","Labels in the sectional view of the ovary.","",false)],
+  tests:[T(27,"phy","Unit test 1",22,35,90,2,"Calculation"),T(24,"chem","Unit test 1",24,35,90,3,"Reaction or mechanism"),T(20,"bio","Unit test 1",27,35,90,3,"Diagram or labelling"),T(13,"phy","Previous year paper 2025",44,70,180,3,"Time ran out"),T(10,"chem","Previous year paper 2025",47,70,180,3,"Reaction or mechanism"),T(7,"bio","Previous year paper 2025",55,70,180,4,"Diagram or labelling"),T(4,"phy","CBSE sample paper 2026-27",49,70,180,4,"Calculation"),T(2,"chem","School pre-board 1",52,70,180,4,"Concept unclear")],
+  sessions:[[13,"phy",0,40,2],[12,"bio",0,25,3],[11,"chem",0,40,3],[9,"phy",1,25,3],[8,"bio",1,40,3],[6,"chem",2,50,3],[5,"phy",8,40,4],[4,"bio",3,25,3],[3,"chem",5,40,4],[2,"phy",3,25,4],[1,"bio",6,40,4]].map(([n,sub,c,minutes,calm])=>({id:uid(),date:d(n),sub,ch:c,minutes,calm,intention:"",learned:"",unclear:""})),
+  breaths:[[6,3],[5,1],[4,3],[2,5],[1,3]].map(([n,m])=>({date:d(n),minutes:m})),
+  focus:null};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+if(!S||!S.ch||!S.exams)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{document.querySelectorAll(".toast").forEach(t=>t.remove());const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)};
+const armed=btn=>{if(btn.dataset.armed==="1")return true;btn.dataset.armed="1";const old=btn.textContent;btn.textContent="Tap again to confirm";setTimeout(()=>{btn.dataset.armed="";btn.textContent=old},3000);return false};
+const getC=(k,i)=>S.ch[k+"-"+i]||(S.ch[k+"-"+i]={st:[0,0,0,0,0],conf:0,must:SUB[k].ch[i][1].map(()=>0),note:"",rev:{count:0,interval:0,next:"",last:""}});
+
+/* ---------- derived ---------- */
+function score(k,i){const c=S.ch[k+"-"+i];if(!c)return 0;return .45*c.st.filter(Boolean).length/5+.35*(c.conf||0)/5+.2*Math.min(c.rev?.count||0,2)/2}
+const ready=k=>SUB[k].ch.reduce((a,_,i)=>a+weight(k,i)*score(k,i),0)/70;
+const allCh=()=>KEYS.flatMap(k=>SUB[k].ch.map((_,i)=>({k,i,w:weight(k,i),s:score(k,i)})));
+const openMarks=()=>allCh().map(x=>({...x,open:x.w*(1-x.s)})).sort((a,b)=>b.open-a.open);
+const dueList=()=>allCh().filter(x=>{const c=S.ch[x.k+"-"+x.i];return c&&c.rev.next&&c.rev.next<=today()}).sort((a,b)=>S.ch[a.k+"-"+a.i].rev.next.localeCompare(S.ch[b.k+"-"+b.i].rev.next));
+const weekFocus=()=>{const from=addDays(today(),-6);return S.sessions.filter(s=>s.date>=from).reduce((a,s)=>a+s.minutes,0)};
+const nextExam=()=>KEYS.map(k=>({k,d:daysTo(S.exams[k])})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d)[0];
+
+/* ---------- breathing ---------- */
+const orb=$("#orb"),phase=$("#phase"),bmeta=$("#bmeta"),bgo=$("#bgo");
+const B={on:false,idx:0,cycles:0,until:0,goal:0,start:0,timer:null,label:""};
+function setChips(){
+ document.querySelectorAll("[data-act=mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.mode));
+ document.querySelectorAll("[data-act=blen]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===S.blen));
+ if(!B.on)bmeta.textContent=MODES[S.mode].label;
+}
+function startBreath(opt){
+ stopBreath(false);
+ Object.assign(B,{on:true,idx:0,cycles:0,start:Date.now(),until:opt.minutes?Date.now()+opt.minutes*60000:0,goal:opt.cycles||0,label:opt.label||""});
+ bgo.textContent="Stop";step();
+}
+function step(){
+ if(!B.on)return;
+ const steps=MODES[S.mode].steps;
+ if(B.idx===0&&((B.until&&Date.now()>=B.until)||(B.goal&&B.cycles>=B.goal)))return stopBreath(true);
+ const [txt,dur,sc]=steps[B.idx];
+ orb.style.transitionDuration=dur+"s";orb.style.transform="scale("+sc+")";orb.classList.toggle("out",sc<1);
+ phase.textContent=txt;
+ const left=B.until?" · "+mmss(B.until-Date.now())+" left":B.goal?" of "+B.goal:"";
+ bmeta.textContent=(B.label?B.label+" · ":"")+"Breath "+(B.cycles+1)+left;
+ B.idx=(B.idx+1)%steps.length;if(B.idx===0)B.cycles++;
+ B.timer=setTimeout(step,dur*1000);
+}
+function stopBreath(done){
+ if(!B.on)return;
+ clearTimeout(B.timer);B.on=false;
+ const mins=(Date.now()-B.start)/60000;
+ if(mins>=.2){S.breaths.push({date:today(),minutes:Math.round(mins*10)/10});save()}
+ orb.style.transitionDuration="1.5s";orb.style.transform="scale(.55)";orb.classList.remove("out");
+ phase.textContent=done?"Well done. Notice how you feel.":"Paused";
+ bgo.textContent="Start breathing";bmeta.textContent=MODES[S.mode].label;
+ if(route()==="today"||route()==="insights")render();
+}
+
+/* ---------- focus panel ---------- */
+let pick={sub:"phy",ch:"",minutes:40,nudge:20,intention:""};
+function countdown(){
+ return`<div class="cd">${KEYS.map(k=>{const n=daysTo(S.exams[k]);return`<div><span><i class="dot" style="background:var(--${k})"></i>${SUB[k].name}</span><b>${n<0?"Done":n===0?"Today":n}</b><span>${n>0?(n===1?"day · ":"days · ")+nice(S.exams[k]):nice(S.exams[k])}</span></div>`}).join("")}</div>`;
+}
+function panel(){
+ const p=$("#panel"),f=S.focus;
+ if(f&&f.phase==="run"){
+  p.innerHTML=`<h2>Focus · ${esc(SUB[f.sub].name)}${f.ch!==""?" · "+esc(chName(f.sub,+f.ch)):""}</h2>${f.intention?`<p class="muted" style="margin:0">Intention: ${esc(f.intention)}</p>`:""}
+   <div class="clock" id="clock">${mmss(Math.min(f.end-Date.now(),f.end-f.begin))}</div>
+   <p class="small muted" style="margin:0">${f.nudge?`A three-breath pause every ${f.nudge} minutes.`:"No breath pauses this session."} Phone face down, books open.</p>
+   <div class="row"><button class="btn" data-act="pause">Three breaths now</button><button class="btn" data-act="endfocus">Finish early</button></div>`;
+  return;
+ }
+ if(f&&f.phase==="reflect"){
+  p.innerHTML=`<h2>How did it go?</h2><p class="muted small" style="margin:0">${Math.round(f.actual)} minutes of ${esc(SUB[f.sub].name)}. Two lines are enough.</p>
+   <form id="reflect" style="display:grid;gap:14px">
+    <label for="r-l">What did you understand better?<textarea id="r-l" name="learned"></textarea></label>
+    <label for="r-u">What still feels unclear?<textarea id="r-u" name="unclear" placeholder="This also goes to your Doubts list"></textarea></label>
+    <div><div style="font-weight:600;margin-bottom:6px">How calm did you feel?</div><div class="seg" id="calmseg">${[1,2,3,4,5].map(n=>`<button type="button" data-act="calm" data-v="${n}" aria-pressed="${n===3}">${["Tense","Uneasy","Okay","Calm","Very calm"][n-1]}</button>`).join("")}</div></div>
+    <button class="btn primary" type="submit">Save reflection</button>
+   </form>`;
+  return;
+ }
+ const due=dueList().length;
+ p.innerHTML=`${countdown()}
+  <h2>Start a focus session</h2>
+  <div class="seg" role="group" aria-label="Subject">${KEYS.map(k=>`<button type="button" data-act="fsub" data-v="${k}" aria-pressed="${pick.sub===k}">${SUB[k].name}</button>`).join("")}</div>
+  <label for="f-ch">Chapter<select id="f-ch"><option value="">Any chapter</option>${SUB[pick.sub].ch.map((c,i)=>`<option value="${i}"${String(i)===pick.ch?" selected":""}>Ch ${i+1} · ${esc(c[0])}</option>`).join("")}</select></label>
+  <label for="f-int">One clear intention<input id="f-int" value="${esc(pick.intention)}" placeholder="e.g. Write the lens maker's derivation twice from memory"></label>
+  <div class="row" style="justify-content:space-between;align-items:flex-start;gap:14px">
+   <div><div style="font-weight:600;margin-bottom:6px">Length</div><div class="seg">${[25,40,50].map(n=>`<button type="button" data-act="fmin" data-v="${n}" aria-pressed="${pick.minutes===n}">${n} min</button>`).join("")}</div></div>
+   <div><div style="font-weight:600;margin-bottom:6px">Breath pause</div><div class="seg">${[[20,"Every 20 min"],[0,"Off"]].map(([n,l])=>`<button type="button" data-act="fnudge" data-v="${n}" aria-pressed="${pick.nudge===n}">${l}</button>`).join("")}</div></div>
+  </div>
+  <button class="btn primary" data-act="startfocus">Breathe for a minute, then start</button>
+  <p class="small muted" style="margin:0">${due?`${due} chapter${due>1?"s are":" is"} due for a calm revision today.`:"No revisions due today."}</p>`;
+}
+function tick(){
+ const f=S.focus;
+ if(!f||f.phase!=="run")return;
+ const now=Date.now(),c=$("#clock");
+ if(c)c.textContent=mmss(Math.min(f.end-now,f.end-f.begin));
+ if(f.nudge&&now>=f.nextNudge&&now<f.end-60000&&!B.on){f.nextNudge=now+f.nudge*60000;save();startBreath({cycles:3,label:"Pause"});toast("Pause for three slow breaths")}
+ if(now>=f.end)finishFocus();
+}
+function finishFocus(){const f=S.focus;f.phase="reflect";f.actual=Math.max(1,(Math.min(Date.now(),f.end)-f.begin)/60000);f.calm=3;save();panel();toast("Session complete. Take a moment to reflect.")}
+setInterval(tick,1000);
+
+/* ---------- pieces ---------- */
+const route=()=>{const h=location.hash.slice(1);return["today","phy","chem","bio","doubts","tests","insights"].includes(h)?h:"today"};
+const exampleBar=()=>S.example?`<div class="example"><span>You're looking at example entries so you can see how Saans works.</span><button class="btn" data-act="clearex">Clear examples and start fresh</button></div>`:"";
+const pct=v=>Math.round(v*100)+"%";
+function bar(label,val,color){const p=Math.round(val*100);return`<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${p}%;${color?`background:var(--${color})`:""}"></div></div><span class="num muted">${p}%</span></div>`}
+function mmap(k){
+ return`<div class="mmap" role="img" aria-label="${SUB[k].name}: each chapter's share of 70 marks, filled by readiness">${SUB[k].ch.map((c,i)=>{const s=score(k,i),w=weight(k,i);return`<a class="seg2" style="flex-grow:${w}" href="#${k}" data-act="goch" data-k="${k}" data-i="${i}" title="Ch ${i+1} ${esc(c[0])}: ${pct(s)} ready, about ${Math.round(w*10)/10} marks"><span class="box"><i style="height:${Math.max(0,Math.round(s*100))}%;background:var(--${k})"></i></span><span>${i+1}</span></a>`}).join("")}</div>`;
+}
+const mapBlock=()=>`<div class="bars" style="gap:14px">${KEYS.map(k=>`<div class="mrow"><strong>${SUB[k].name}</strong>${mmap(k)}<span class="num muted">${pct(ready(k))}</span></div>`).join("")}</div>`;
+const chTag=(k,i)=>`<span class="tag ${k}">${SUB[k].name}${i!==""&&i!=null&&SUB[k].ch[i]?" · Ch "+(+i+1):""}</span>`;
+function revButtons(k,i){return`<div class="row"><button class="btn small" data-act="rev" data-r="solid" data-k="${k}" data-i="${i}">Felt solid</button><button class="btn small" data-act="rev" data-r="shaky" data-k="${k}" data-i="${i}">A bit shaky</button><button class="btn small" data-act="rev" data-r="forgot" data-k="${k}" data-i="${i}">Forgot a lot</button></div>`}
+
+/* ---------- views ---------- */
+function vToday(){
+ const due=dueList(),open=openMarks().slice(0,5),od=S.doubts.filter(x=>!x.resolved).length;
+ const recent=[...S.sessions].reverse().filter(s=>s.learned||s.unclear).slice(0,2);
+ return`${exampleBar()}<div class="grid2">
+  <section class="card"><div class="head"><h2>Revise calmly today</h2><span class="muted small">Spaced by how it felt last time</span></div>
+   ${due.length?`<ul class="list">${due.map(x=>{const c=S.ch[x.k+"-"+x.i];return`<li><div class="head"><strong>${esc(chName(x.k,x.i))}</strong>${chTag(x.k,x.i)}</div>${c.note?`<span class="muted small">Your note: ${esc(c.note)}</span>`:""}<span class="small muted">Revise your notes and must-knows for 20 minutes, then rate it:</span>${revButtons(x.k,x.i)}</li>`}).join("")}</ul>`:`<p class="muted" style="margin:0">Nothing due. A good day to start a new chapter from the list beside.</p>`}
+  </section>
+  <section class="card"><div class="head"><h2>Where marks are still open</h2><span class="muted small">Weightage × what's left to learn</span></div>
+   <ul class="list">${open.map(x=>`<li style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><span><strong>${esc(chName(x.k,x.i))}</strong><br><span class="small muted">${SUB[x.k].name} · ${pct(x.s)} ready · about ${Math.round(x.open*10)/10} marks open</span></span><button class="btn small" data-act="goch" data-k="${x.k}" data-i="${x.i}">Open</button></li>`).join("")}</ul>
+  </section></div>
+  <section class="card" style="margin-top:24px"><div class="head"><h2>Your 210 marks, chapter by chapter</h2><span class="muted small">Width is a chapter's share of the paper, fill is how ready you are. Tap a chapter to open it.</span></div>${mapBlock()}
+   <p class="small muted" style="margin:0">${weekFocus()} focused minutes this week · ${od} open doubt${od===1?"":"s"}${recent.length?" · Last reflection: "+esc(recent[0].learned||recent[0].unclear):""}</p></section>
+  <section style="margin-top:32px"><div class="head" style="margin-bottom:14px"><h2>Exam-day calm routine</h2><span class="muted small">Practise it before every mock so it's automatic on the day</span></div>
+   <div class="routine">
+    <div class="card"><h3><span class="when">Night before</span>Close the books early</h3><ol><li>Only your own notes, formula sheet and diagrams. No new chapters.</li><li>Pack admit card, ID, pens, pencil, scale and a water bottle.</li><li>Sleep 7–8 hours. Memory settles while you sleep.</li></ol></div>
+    <div class="card"><h3><span class="when">Morning</span>Steady start</h3><ol><li>Normal breakfast and water. Nothing new to eat.</li><li>Reach the centre early, so there's no rush.</li><li>One minute of cyclic sighing before you walk in.</li></ol></div>
+    <div class="card"><h3><span class="when">15 minutes reading time</span>Read, don't panic</h3><ol><li>Three slow breaths with a long exhale.</li><li>Read the whole paper once. Mark the questions you're sure of.</li><li>Decide your order: sure answers first.</li></ol></div>
+    <div class="card"><h3><span class="when">During the paper</span>One question at a time</h3><ol><li>If stuck for two minutes, move on and come back.</li><li>After each section: one slow breath, drop your shoulders.</li><li>Keep the last 10–15 minutes to check numbering, units and labels.</li></ol></div>
+   </div></section>`;
+}
+let revOpen="",pendingScroll="";
+function vSubject(k){
+ const s=SUB[k],n=daysTo(S.exams[k]),r=ready(k);
+ const done=s.ch.filter((_,i)=>score(k,i)>=.75).length;
+ const card=i=>{const c=getC(k,i),sc=score(k,i),m=s.ch[i][1],md=c.must.filter(Boolean).length,id=k+"-"+i;
+  return`<article class="card" id="c-${id}" data-k="${k}" data-i="${i}">
+   <div class="head"><h3>Ch ${i+1} · ${esc(s.ch[i][0])}</h3><span class="tag ${k}">≈${Math.round(weight(k,i)*10)/10} marks</span></div>
+   <div class="cbar"><div class="track"><div class="fill ${sc<.4?"lo":""}" style="width:${Math.round(sc*100)}%"></div></div><span class="num muted">${pct(sc)}</span></div>
+   <span class="small muted">${c.rev.count?`Revised ${c.rev.count}× · next ${c.rev.next<=today()?"today":nice(c.rev.next)}`:"Not revised yet"}</span>
+   <div class="steps">${STAGES.map((st,j)=>`<button data-act="cst" data-j="${j}" aria-pressed="${!!c.st[j]}">${st}</button>`).join("")}</div>
+   <div class="row" style="justify-content:space-between"><div class="dots" role="group" aria-label="Confidence">${[1,2,3,4,5].map(v=>`<button data-act="cconf" data-v="${v}" aria-pressed="${c.conf===v}" aria-label="Confidence ${v} of 5">${v}</button>`).join("")}</div>
+    <button class="btn small" data-act="revopen">${revOpen===id?"Not now":"Revised today"}</button></div>
+   ${revOpen===id?`<div style="display:grid;gap:6px"><span class="small muted">How did the revision feel?</span>${revButtons(k,i)}</div>`:""}
+   <details><summary class="small" style="cursor:pointer;font-weight:600">${s.must} · ${md} of ${m.length}</summary><ul class="checks">${m.map((t,j)=>`<li><button data-act="cmust" data-j="${j}" aria-pressed="${!!c.must[j]}">${esc(t)}</button></li>`).join("")}</ul></details>
+   <details${c.note?" open":""}><summary class="small muted" style="cursor:pointer">Your note</summary><textarea data-act="cnote" aria-label="Note for ${esc(s.ch[i][0])}" style="margin-top:8px" placeholder="The one idea you keep forgetting">${esc(c.note)}</textarea></details>
+  </article>`};
+ return`${exampleBar()}<div class="grid2" style="align-items:end">
+   <div><h2 style="font-size:clamp(28px,3.4vw,40px)">${s.name}</h2><p class="muted" style="margin:6px 0 0">${done} of ${s.ch.length} chapters strong · ${n>0?n+" days to the paper":n===0?"Paper today. Breathe, you're ready.":"Paper done"}</p></div>
+   <div class="row" style="justify-content:flex-end;gap:16px"><label for="ex-${k}" style="font-size:14px">Exam date<input type="date" id="ex-${k}" data-act="exam" data-k="${k}" value="${esc(S.exams[k])}" style="width:auto"></label><div style="text-align:right"><span class="muted small">Ready, weighted by marks</span><div class="big">${pct(r)}</div></div></div>
+  </div>
+  <section class="card" style="margin-top:18px"><div class="head"><h3>Where your 70 marks are</h3><span class="muted small">Width is weightage, fill is readiness</span></div>${mmap(k)}</section>
+  ${s.grouped?s.units.map(u=>`<section style="margin-top:28px"><div class="head" style="margin-bottom:12px"><h2 style="font-size:20px">${esc(u[0])}</h2><span class="muted small">${u[1]} marks across ${u[2].length} chapter${u[2].length>1?"s":""}</span></div><div class="chs">${u[2].map(card).join("")}</div></section>`).join(""):`<div class="chs" style="margin-top:24px">${s.ch.map((_,i)=>card(i)).join("")}</div>`}
+  <p class="small muted" style="margin-top:20px">Readiness mixes the steps you've ticked (45%), your confidence (35%) and revisions (20%). Marks per chapter are a share of the CBSE unit weightage.</p>`;
+}
+let dFilter="open",dSub="phy";
+function vDoubts(){
+ const list=S.doubts.filter(x=>dFilter==="all"||(dFilter==="open"?!x.resolved:x.resolved)).sort((a,b)=>b.date.localeCompare(a.date));
+ const by=MISTAKES.map(m=>({m,o:S.doubts.filter(x=>x.type===m&&!x.resolved).length,r:S.doubts.filter(x=>x.type===m&&x.resolved).length})).sort((a,b)=>(b.o+b.r)-(a.o+a.r));
+ const mx=Math.max(1,...by.map(x=>x.o+x.r));
+ return`${exampleBar()}<div class="grid2">
+  <section class="card"><h2>Note a doubt or mistake</h2><p class="small muted" style="margin:0">Write it the moment it happens. Clear it with a teacher, a friend or the NCERT text, then mark it resolved.</p>
+   <form id="dform" style="display:grid;gap:12px">
+    <div class="grid2" style="gap:12px"><label for="d-sub">Subject<select id="d-sub">${KEYS.map(k=>`<option value="${k}"${k===dSub?" selected":""}>${SUB[k].name}</option>`).join("")}</select></label>
+    <label for="d-ch">Chapter<select id="d-ch">${SUB[dSub].ch.map((c,i)=>`<option value="${i}">Ch ${i+1} · ${esc(c[0])}</option>`).join("")}</select></label></div>
+    <label for="d-type">Type<select id="d-type">${MISTAKES.map(m=>`<option>${m}</option>`).join("")}</select></label>
+    <label for="d-text">What happened, or what's the doubt?<textarea id="d-text" required placeholder="e.g. Forgot the sign convention for a concave lens"></textarea></label>
+    <label for="d-fix">The correct idea (if you know it)<input id="d-fix" placeholder="Add it later when it's clear"></label>
+    <button class="btn primary" type="submit">Save</button>
+   </form></section>
+  <section class="card"><div class="head"><h2>What trips you up</h2><span class="legend"><span><i class="dot" style="background:var(--coral)"></i>Open</span><span><i class="dot" style="background:var(--sage)"></i>Resolved</span></span></div>
+   <div class="bars">${by.map(x=>`<div class="bar"><span>${x.m}</span><div class="track" style="display:flex"><div class="fill" style="width:${x.r/mx*100}%;border-radius:0"></div><div class="fill lo" style="width:${x.o/mx*100}%;border-radius:0"></div></div><span class="num muted">${x.o+x.r}</span></div>`).join("")}</div>
+   <p class="small muted" style="margin:0">If one type keeps growing, practise that skill on its own: timed calculations, mechanism drills or labelled diagrams.</p></section></div>
+  <section class="card" style="margin-top:24px"><div class="head"><h2>Your doubts</h2><div class="seg">${[["open","Open"],["resolved","Resolved"],["all","All"]].map(([v,l])=>`<button data-act="dfilter" data-v="${v}" aria-pressed="${dFilter===v}">${l}</button>`).join("")}</div></div>
+   ${list.length?`<ul class="list">${list.map(x=>`<li><div class="head"><span class="row">${chTag(x.sub,x.ch)}<span class="tag">${esc(x.type)}</span></span><span class="small muted">${nice(x.date)}</span></div><span>${esc(x.text)}</span>${x.fix?`<span class="muted">Correct idea: ${esc(x.fix)}</span>`:""}<div class="row"><button class="btn small" data-act="dres" data-id="${x.id}">${x.resolved?"Reopen":"Mark resolved"}</button><button class="btn small" data-act="ddel" data-id="${x.id}">Remove</button></div></li>`).join("")}</ul>`:`<p class="muted" style="margin:0">${dFilter==="open"?"No open doubts. Lovely.":"Nothing here yet."}</p>`}
+  </section>`;
+}
+let tCalm=3;
+function vTests(){
+ const rows=[...S.tests].sort((a,b)=>b.date.localeCompare(a.date));
+ return`${exampleBar()}<div class="grid2">
+  <section class="card"><h2>Log a test or sample paper</h2><p class="small muted" style="margin:0">Sit it like the real exam: timed, phone away, three slow breaths before you start.</p>
+   <form id="tform" style="display:grid;gap:12px">
+    <div class="grid2" style="gap:12px"><label for="t-sub">Subject<select id="t-sub">${KEYS.map(k=>`<option value="${k}">${SUB[k].name}</option>`).join("")}</select></label>
+    <label for="t-date">Date<input id="t-date" type="date" value="${today()}" required></label></div>
+    <label for="t-name">Paper<input id="t-name" list="papers" required placeholder="e.g. CBSE sample paper 2026-27"><datalist id="papers"><option value="CBSE sample paper 2026-27"><option value="Previous year paper 2025"><option value="Previous year paper 2024"><option value="School pre-board"><option value="Chapter test"></datalist></label>
+    <div class="grid2" style="gap:12px"><label for="t-score">Marks scored<input id="t-score" type="number" min="0" step="0.5" required></label><label for="t-max">Out of<input id="t-max" type="number" min="1" value="70" required></label></div>
+    <div class="grid2" style="gap:12px"><label for="t-min">Minutes taken<input id="t-min" type="number" min="1" value="180"></label><label for="t-cost">Lost most marks to<select id="t-cost">${MISTAKES.map(m=>`<option>${m}</option>`).join("")}</select></label></div>
+    <div><div style="font-weight:600;margin-bottom:6px">How calm were you during the paper?</div><div class="seg" id="tcalm">${[1,2,3,4,5].map(n=>`<button type="button" data-act="tcalm" data-v="${n}" aria-pressed="${n===tCalm}">${["Tense","Uneasy","Okay","Calm","Very calm"][n-1]}</button>`).join("")}</div></div>
+    <button class="btn primary" type="submit">Save test</button>
+   </form></section>
+  <section class="card"><div class="head"><h2>Scores over time</h2><span class="legend">${KEYS.map(k=>`<span><i class="dot" style="background:var(--${k})"></i>${SUB[k].name}</span>`).join("")}</span></div><div class="chart" id="trend" style="height:260px" role="img" aria-label="Test scores as percentages over time by subject"></div><p class="small muted" style="margin:0">Percent of maximum marks. Compare only with your own earlier papers.</p></section></div>
+  <section class="card" style="margin-top:24px"><div class="head"><h2>All tests</h2><span class="muted small">${rows.length} papers</span></div>
+   ${rows.length?`<div class="scroll"><table class="stk"><thead><tr><th>Date</th><th>Subject</th><th>Paper</th><th>Score</th><th>Calm</th><th>Lost most to</th><th></th></tr></thead><tbody>${rows.map(t=>`<tr><td data-l="Date" style="white-space:nowrap">${nice(t.date)}</td><td data-l="Subject">${chTag(t.sub)}</td><td data-l="Paper">${esc(t.name)}</td><td data-l="Score" style="white-space:nowrap">${esc(t.score)}/${esc(t.max)} · ${Math.round(t.score/t.max*100)}%</td><td data-l="Calm">${t.calm}/5</td><td data-l="Lost most to">${esc(t.cost)}</td><td><button class="btn small" data-act="tdel" data-id="${t.id}">Remove</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="muted" style="margin:0">Your first sample paper will appear here.</p>`}</section>`;
+}
+function vInsights(){
+ const open=openMarks(),top=open.slice(0,2),ne=nextExam();
+ const days=[...Array(7)].map((_,i)=>addDays(today(),i-6));
+ const per=days.map(d=>KEYS.map(k=>S.sessions.filter(s=>s.date===d&&s.sub===k).reduce((a,s)=>a+s.minutes,0)));
+ const maxD=Math.max(30,...per.map(x=>x[0]+x[1]+x[2]));
+ const bre=S.breaths.filter(b=>b.date>=days[0]).reduce((a,b)=>a+b.minutes,0);
+ const calm=S.sessions.slice(-12),avg=calm.length?(calm.reduce((a,s)=>a+s.calm,0)/calm.length).toFixed(1):"—";
+ const finding=top.length&&top[0].open>.5?`${chName(top[0].k,top[0].i)} and ${chName(top[1].k,top[1].i)} hold the most marks still open`:"Your chapters are in good shape. Keep revising calmly.";
+ return`${exampleBar()}<h2 style="margin:0 0 8px;font-size:clamp(26px,3vw,34px)">${esc(finding)}</h2>
+ <p class="muted" style="margin:0 0 20px">${ne?`${ne.d} days to ${SUB[ne.k].name}, your next paper.`:"All papers done."} Marks open = chapter weightage × what's left to learn.</p>
+ <div class="figs">${[...KEYS.map(k=>[SUB[k].name+" ready",pct(ready(k))]),["Focus this week",weekFocus()+" min"],["Breathing this week",Math.round(bre)+" min"],["Average calm",avg+" / 5"]].map(([l,v])=>`<div class="card" style="gap:4px"><span class="muted small">${l}</span><span class="big">${v}</span></div>`).join("")}</div>
+ <section class="card" style="margin-top:24px"><div class="head"><h3>Readiness by chapter</h3><span class="muted small">Width is weightage, fill is readiness</span></div>${mapBlock()}</section>
+ <div class="grid2" style="margin-top:24px">
+  <section class="card"><div class="head"><h3>Test scores</h3><span class="legend">${KEYS.map(k=>`<span><i class="dot" style="background:var(--${k})"></i>${SUB[k].name}</span>`).join("")}</span></div><div class="chart" id="trend" role="img" aria-label="Test scores over time"></div></section>
+  <section class="card"><h3>Calm after each session</h3><div class="chart" id="spark" role="img" aria-label="Calm rating after recent focus sessions"></div><p class="small muted" style="margin:0">1 is tense, 5 is very calm.</p></section>
+  <section class="card"><div class="head"><h3>Focused minutes, last 7 days</h3><span class="legend">${KEYS.map(k=>`<span><i class="dot" style="background:var(--${k})"></i>${SUB[k].name}</span>`).join("")}</span></div><div class="cols">${days.map((d,i)=>{const tot=per[i][0]+per[i][1]+per[i][2];return`<div class="col"><span>${tot||""}</span><div class="stack" style="height:${Math.max(3,Math.round(tot/maxD*110))}px">${KEYS.map((k,j)=>per[i][j]?`<i style="flex:${per[i][j]};background:var(--${k})"></i>`:"").join("")}</div><span>${new Date(d+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short"})}</span></div>`}).join("")}</div></section>
+  <section class="card"><h3>Most marks still open</h3><div class="bars">${open.slice(0,6).map(x=>`<div class="bar"><span>${esc(chName(x.k,x.i))}</span><div class="track"><div class="fill lo" style="width:${Math.min(100,x.open/Math.max(...open.slice(0,6).map(y=>y.open))*100)}%"></div></div><span class="num muted">${Math.round(x.open*10)/10}</span></div>`).join("")}</div></section>
+ </div>`;
+}
+
+/* ---------- charts ---------- */
+const ros=[];
+function drawTrend(){
+ const box=$("#trend");if(!box)return;
+ const data=[...S.tests].sort((a,b)=>a.date.localeCompare(b.date));
+ if(data.length<2){box.innerHTML=`<p class="muted">Log two tests to see your trend.</p>`;return}
+ const W=box.clientWidth,H=box.clientHeight,l=34,r=86,t=14,b=26;
+ const ts=s=>new Date(s+"T12:00:00").getTime(),t0=ts(data[0].date),t1=Math.max(ts(data[data.length-1].date),t0+864e5);
+ const vals=data.map(d=>d.score/d.max*100),lo=Math.max(0,Math.min(40,Math.floor(Math.min(...vals)/10)*10));
+ const x=s=>l+(ts(s)-t0)/(t1-t0)*(W-l-r),y=v=>t+(100-v)/(100-lo)*(H-t-b);
+ let svg=[lo,(lo+100)/2,100].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${Math.round(v)}%</text>`).join("");
+ const labels=[];
+ KEYS.forEach(k=>{const ds=data.filter(d=>d.sub===k);if(!ds.length)return;const pts=ds.map(d=>[x(d.date),y(d.score/d.max*100)]);
+  svg+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--${k})"/>`).join("");
+  const last=ds[ds.length-1];labels.push({k,y:pts[pts.length-1][1],x:pts[pts.length-1][0],txt:SUB[k].name.slice(0,4)+". "+Math.round(last.score/last.max*100)+"%"})});
+ labels.sort((a,b)=>a.y-b.y);for(let i=1;i<labels.length;i++)if(labels[i].y-labels[i-1].y<16)labels[i].y=labels[i-1].y+16;
+ svg+=labels.map(L=>`<text x="${W-r+8}" y="${L.y+4}" font-size="13" font-weight="600" fill="var(--${L.k})">${L.txt}</text>`).join("");
+ svg+=`<text x="${l}" y="${H-6}" font-size="12" fill="var(--muted)">${nice(data[0].date)}</text><text x="${W-r}" y="${H-6}" font-size="12" fill="var(--muted)" text-anchor="end">${nice(data[data.length-1].date)}</text>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`;
+}
+function drawSpark(){
+ const box=$("#spark");if(!box)return;
+ const data=S.sessions.slice(-12);
+ const W=box.clientWidth,H=box.clientHeight,l=28,r=12,t=14,b=26;
+ if(data.length<2){box.innerHTML=`<p class="muted">Finish two sessions to see this line.</p>`;return}
+ const x=i=>l+i*(W-l-r)/(data.length-1),y=v=>t+(5-v)*(H-t-b)/4;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${[1,3,5].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}</text>`).join("")}<polyline points="${data.map((s,i)=>x(i)+","+y(s.calm)).join(" ")}" fill="none" stroke="var(--sage)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${data.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.calm)}" r="4" fill="var(--${s.sub})"/>`).join("")}<text x="${l}" y="${H-6}" font-size="12" fill="var(--muted)">${nice(data[0].date)}</text><text x="${W-r}" y="${H-6}" font-size="12" fill="var(--muted)" text-anchor="end">${nice(data[data.length-1].date)}</text></svg>`;
+}
+function render(){
+ const v=route();
+ document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("#view").innerHTML=v==="phy"||v==="chem"||v==="bio"?vSubject(v):v==="doubts"?vDoubts():v==="tests"?vTests():v==="insights"?vInsights():vToday();
+ while(ros.length)ros.pop().disconnect();
+ [["#trend",drawTrend],["#spark",drawSpark]].forEach(([s,f])=>{const el=$(s);if(el){const ro=new ResizeObserver(f);ro.observe(el);ros.push(ro)}});
+ if(pendingScroll){const el=document.getElementById(pendingScroll);pendingScroll="";if(el){el.scrollIntoView({block:"start"});const d=el.querySelector("details");if(d)d.open=true}}
+}
+function rerender(){render();panel();setChips()}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b||b.tagName==="TEXTAREA"||b.tagName==="INPUT"||b.tagName==="SELECT")return;
+ const a=b.dataset.act,v=b.dataset.v;
+ const card=b.closest("article[data-k]"),ck=card?.dataset.k,ci=card?+card.dataset.i:0;
+ if(a==="mode"){S.mode=v;save();setChips();if(B.on)startBreath({minutes:Math.max(.2,(B.until-Date.now())/60000)})}
+ else if(a==="blen"){S.blen=+v;save();setChips()}
+ else if(a==="breathe"){B.on?stopBreath(false):startBreath({minutes:S.blen})}
+ else if(a==="quick"){scrollTo({top:0,behavior:"smooth"});startBreath({minutes:1})}
+ else if(a==="fsub"){pick.sub=v;pick.ch="";panel()}
+ else if(a==="fmin"){pick.minutes=+v;panel()}
+ else if(a==="fnudge"){pick.nudge=+v;panel()}
+ else if(a==="startfocus"){const begin=Date.now()+60000;S.focus={phase:"run",sub:pick.sub,ch:pick.ch,intention:pick.intention.trim(),nudge:pick.nudge,begin,end:begin+pick.minutes*60000,nextNudge:begin+(pick.nudge||9999)*60000};pick.intention="";save();panel();startBreath({minutes:1,label:"Settling in"})}
+ else if(a==="pause"){startBreath({cycles:3,label:"Pause"})}
+ else if(a==="endfocus"){if(armed(b))finishFocus()}
+ else if(a==="calm"){S.focus.calm=+v;document.querySelectorAll("#calmseg button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ else if(a==="tcalm"){tCalm=+v;document.querySelectorAll("#tcalm button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ else if(a==="goch"){e.preventDefault();pendingScroll="c-"+b.dataset.k+"-"+b.dataset.i;if(location.hash==="#"+b.dataset.k)render();else location.hash=b.dataset.k}
+ else if(a==="rev"){const k=b.dataset.k,i=+b.dataset.i,c=getC(k,i),r=b.dataset.r;c.rev.interval=r==="solid"?Math.max(7,Math.round((c.rev.interval||3)*2.2)):r==="shaky"?3:1;c.rev.count++;c.rev.last=today();c.rev.next=addDays(today(),c.rev.interval);revOpen="";save();render();panel();toast(r==="solid"?"Lovely. Next revision in "+c.rev.interval+" days.":r==="shaky"?"Saved. It comes back in 3 days.":"No worries. It comes back tomorrow.")}
+ else if(a==="revopen"){const id=ck+"-"+ci;revOpen=revOpen===id?"":id;render();pendingScroll="";document.getElementById("c-"+id)?.scrollIntoView({block:"nearest"})}
+ else if(a==="cst"||a==="cconf"||a==="cmust"){const c=getC(ck,ci),j=+b.dataset.j;if(a==="cst")c.st[j]=c.st[j]?0:1;if(a==="cconf")c.conf=+v;if(a==="cmust")c.must[j]=c.must[j]?0:1;save();
+  const wasOpen=[...card.querySelectorAll("details")].map(d=>d.open);const y=card.getBoundingClientRect().top;render();const nc=document.getElementById("c-"+ck+"-"+ci);if(nc){nc.querySelectorAll("details").forEach((d,x)=>d.open=wasOpen[x]);scrollBy(0,nc.getBoundingClientRect().top-y)}}
+ else if(a==="dfilter"){dFilter=v;render()}
+ else if(a==="dres"){const x=S.doubts.find(d=>d.id===b.dataset.id);x.resolved=!x.resolved;save();render();if(x.resolved)toast("One less thing to worry about.")}
+ else if(a==="ddel"){if(armed(b)){S.doubts=S.doubts.filter(d=>d.id!==b.dataset.id);save();render()}}
+ else if(a==="tdel"){if(armed(b)){S.tests=S.tests.filter(t=>t.id!==b.dataset.id);save();render()}}
+ else if(a==="clearex"){if(armed(b)){S={example:false,mode:S.mode,blen:S.blen,exams:{...S.exams},ch:{},doubts:[],tests:[],sessions:[],breaths:[],focus:null};save();rerender();toast("Fresh start. Breathe, then open your first chapter.")}}
+ else if(a==="wipe"){if(armed(b)){try{localStorage.removeItem(KEY)}catch(err){}S={example:false,mode:"sigh",blen:3,exams:{...EXAMS},ch:{},doubts:[],tests:[],sessions:[],breaths:[],focus:null};save();rerender();toast("All data cleared")}}
+ else if(a==="copy"){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast("Backup copied. Paste it into a .json file to keep it."),()=>toast("Copy blocked here. Try in your own browser."))}
+});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.id==="f-ch")pick.ch=t.value;
+ if(t.id==="d-sub"){dSub=t.value;$("#d-ch").innerHTML=SUB[dSub].ch.map((c,i)=>`<option value="${i}">Ch ${i+1} · ${esc(c[0])}</option>`).join("")}
+ if(t.dataset.act==="exam"&&t.value){S.exams[t.dataset.k]=t.value;save();panel();render();toast("Exam date saved")}
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="f-int")pick.intention=t.value;
+ if(t.dataset.act==="cnote"){const c=t.closest("article[data-k]");getC(c.dataset.k,+c.dataset.i).note=t.value;save()}
+});
+document.addEventListener("submit",e=>{
+ e.preventDefault();const id=e.target.id;
+ if(id==="dform"){S.doubts.push({id:uid(),date:today(),sub:$("#d-sub").value,ch:+$("#d-ch").value,type:$("#d-type").value,text:$("#d-text").value.trim(),fix:$("#d-fix").value.trim(),resolved:false});save();dFilter="open";render();toast("Noted. Clear it when you can.")}
+ if(id==="tform"){const score=+$("#t-score").value,max=+$("#t-max").value;if(score>max){toast("Marks scored can't be more than the maximum");return}
+  S.tests.push({id:uid(),date:$("#t-date").value,sub:$("#t-sub").value,name:$("#t-name").value.trim(),score,max,minutes:+$("#t-min").value||0,calm:tCalm,cost:$("#t-cost").value});tCalm=3;save();render();toast("Saved. Look at the mistakes before the marks.")}
+ if(id==="reflect"){const f=new FormData(e.target),x=S.focus,unclear=f.get("unclear").trim();
+  S.sessions.push({id:uid(),date:today(),sub:x.sub,ch:x.ch===""?"":+x.ch,minutes:Math.round(x.actual),calm:x.calm||3,intention:x.intention,learned:f.get("learned").trim(),unclear});
+  if(unclear)S.doubts.push({id:uid(),date:today(),sub:x.sub,ch:x.ch===""?0:+x.ch,type:"Concept unclear",text:unclear,fix:"",resolved:false});
+  S.focus=null;save();rerender();toast("Reflection saved. Rest your eyes for a minute.")}
+});
+$("#restore").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.ch||!data.exams)throw new Error("bad");S=data;save();rerender();toast("Backup restored")}catch(err){toast("That file isn't a Saans backup")}e.target.value=""});
+window.addEventListener("hashchange",render);
+const io=new IntersectionObserver(([en])=>{$("#float").hidden=en.isIntersecting},{threshold:0});
+io.observe($(".hero"));
+rerender();
+if(S.focus&&S.focus.phase==="run"&&Date.now()>=S.focus.end)finishFocus();
+}
+</script>
+</body></html>
